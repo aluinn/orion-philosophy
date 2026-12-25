@@ -13,6 +13,9 @@ checkpoints/
 *.onnx.data
 # ...except the small compressed model the website loads
 !web/public/model/*.onnx
+# The notebook's export folder and download zip (copies of the files above)
+web-model/
+orion-philosophy-v1-files.zip
 
 # Secrets
 .env
