@@ -171,7 +171,7 @@
           "gutenberg_id": 5500,
           "title": "The Advancement of Learning",
           "author": "Francis Bacon",
-          "start": { "pattern": "^FIRST BOOK OF FRANCIS BACON;$", "occurrence": "first" },
+          "start": { "pattern": "^\\s*_To the King_\\.$", "occurrence": "first" },
           "end": { "pattern": "^FOOTNOTES\\.$", "occurrence": "last" }
         },
         {
