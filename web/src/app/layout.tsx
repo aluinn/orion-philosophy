@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono, Newsreader } from "next/font/google";
+import { Starfield } from "@/components/Starfield";
 import "./globals.css";
 
 // Fonts are downloaded at build time and served from this site, under the base path.
@@ -22,6 +23,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className={`${geistSans.variable} ${geistMono.variable} ${newsreader.variable} antialiased`}>
       <body className="flex min-h-svh flex-col font-sans">
+        <Starfield />
         <div className="relative z-10 flex-1">{children}</div>
       </body>
     </html>
