@@ -376,8 +376,6 @@ export function ChatApp() {
         </form>
       </section>
 
-      <HowItWorks />
-
       {aboutOpen && <AboutPanel authorId={authorId} results={results} onClose={() => setAboutOpen(false)} />}
     </main>
   );
@@ -451,36 +449,5 @@ function Examples({ author, onPick }: { author: (typeof PHILOSOPHERS)[number]; o
       </ul>
       <p className="mt-4 text-xs text-muted">Written for this site as starting points. They are not quotations.</p>
     </div>
-  );
-}
-
-function HowItWorks() {
-  const items = [
-    [
-      "One shared model",
-      "All eight philosophers are one small GPT-style model, trained from scratch on public-domain books from Project Gutenberg. A special token at the start tells it whose voice to use.",
-    ],
-    [
-      "It continues, it doesn't answer",
-      "The model only predicts what comes next. Start a thought and the philosopher carries it on. Questions get continued, not answered.",
-    ],
-    [
-      "Runs in your browser",
-      "Once connected, the model downloads once and runs on your own device. Nothing you type is sent anywhere.",
-    ],
-  ];
-  return (
-    <section id="how-it-works" className="mt-24 scroll-mt-24">
-      <div className="h-px bg-line" />
-      <h2 className="pt-4 pb-8 font-mono text-xs tracking-[0.2em] text-muted uppercase">How it works</h2>
-      <div className="grid gap-10 md:grid-cols-3">
-        {items.map(([title, body]) => (
-          <div key={title}>
-            <h3 className="font-display text-2xl leading-tight tracking-[-0.015em]">{title}</h3>
-            <p className="mt-3 text-muted">{body}</p>
-          </div>
-        ))}
-      </div>
-    </section>
   );
 }

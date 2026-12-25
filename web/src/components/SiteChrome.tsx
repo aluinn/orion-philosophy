@@ -29,11 +29,6 @@ export function Header() {
         </a>
         <ul className="flex items-center gap-5 text-sm sm:gap-8">
           <li className="hidden sm:block">
-            <a href="#how-it-works" className="text-muted transition-colors hover:text-paper">
-              How it works
-            </a>
-          </li>
-          <li className="hidden sm:block">
             <NavLink href={REPO}>GitHub</NavLink>
           </li>
           <li>
