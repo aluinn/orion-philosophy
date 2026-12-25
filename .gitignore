@@ -1,0 +1,34 @@
+# Downloaded books and prepared data (the notebook re-downloads these)
+books/
+data/
+*.txt.gz
+
+# Model checkpoints and full model files (attach these to a GitHub Release instead)
+checkpoints/
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+*.onnx
+*.onnx.data
+# ...except the small compressed model the website loads
+!web/public/model/*.onnx
+
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Python / Jupyter
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.venv/
+
+# Website build output
+web/node_modules/
+web/.next/
+web/out/
+
+# macOS
+.DS_Store
