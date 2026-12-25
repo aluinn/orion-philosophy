@@ -1,1 +1,136 @@
 @import "tailwindcss";
+
+/* Design tokens, matched to orioncognition.co.uk */
+@theme {
+  --color-ink: #0a0b0d;
+  --color-ink-raised: #111318;
+  --color-paper: #f2f3f5;
+  --color-muted: #9aa1ac;
+  --color-line: #ffffff1f;
+  --color-accent: #8fb8ff;
+
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+  --font-display: var(--font-newsreader), ui-serif, Georgia, serif;
+}
+
+html {
+  color-scheme: dark;
+  scroll-behavior: smooth;
+}
+
+html,
+body {
+  background: var(--color-ink);
+}
+
+body {
+  color: var(--color-paper);
+}
+
+::selection {
+  background: var(--color-accent);
+  color: var(--color-ink);
+}
+
+:focus-visible {
+  outline: 1px solid var(--color-accent);
+  outline-offset: 4px;
+}
+
+/* Orion constellation: lines draw in, stars fade in */
+@keyframes oc-draw {
+  0% {
+    stroke-dashoffset: 1px;
+  }
+}
+@keyframes oc-star-in {
+  0% {
+    opacity: 0;
+    transform: scale(0.2);
+  }
+}
+.oc-draw {
+  stroke-dasharray: 1;
+  animation: oc-draw 0.8s cubic-bezier(0.6, 0, 0.2, 1) both;
+}
+.oc-star {
+  transform-box: fill-box;
+  transform-origin: 50%;
+  animation: oc-star-in 0.5s ease-out both;
+}
+
+/* Starfield: slow drift and a few twinkling stars */
+@keyframes drift {
+  0% {
+    transform: translate(0) scale(1.05);
+  }
+  to {
+    transform: translate(-3%, -2%) scale(1.1);
+  }
+}
+@keyframes twinkle {
+  0%,
+  to {
+    opacity: 0.35;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+.starfield {
+  animation: drift 90s ease-in-out infinite alternate;
+}
+.twinkle {
+  animation: twinkle 4s ease-in-out infinite;
+}
+
+/* Solid block cursor shown while text is generating */
+@keyframes oc-blink {
+  50% {
+    opacity: 0;
+  }
+}
+.cursor-block {
+  display: inline-block;
+  width: 0.5em;
+  height: 1em;
+  margin-left: 0.15em;
+  transform: translateY(0.15em);
+  background: var(--color-accent);
+  animation: oc-blink 1s step-end infinite;
+}
+
+@keyframes oc-fade-in {
+  0% {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+.fade-in {
+  animation: oc-fade-in 0.4s ease-out both;
+}
+
+@keyframes sheet-up {
+  0% {
+    transform: translateY(100%);
+  }
+}
+@media (max-width: 639px) {
+  .sheet {
+    animation: sheet-up 0.25s cubic-bezier(0.2, 0.7, 0.1, 1) both;
+  }
+}
+
+/* Respect reduced motion: no animation or transitions at all */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  :after,
+  :before {
+    transition: none !important;
+    animation: none !important;
+  }
+}
