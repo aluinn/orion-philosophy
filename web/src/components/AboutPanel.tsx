@@ -4,10 +4,11 @@ import { useEffect, useRef } from "react";
 import { BY_ID, PHILOSOPHERS } from "@/lib/philosophers";
 
 /** Test results exported by the notebook (web/public/model/results.json). */
+type Row = { label: string; value: string };
 export type ModelResults = {
-  model: string;
-  per_author: Record<string, { label: string; value: string }[]>;
-  shared: { label: string; value: string }[];
+  model: { name: string; parameters: number; quick_test: boolean; trained_steps: number; best_val_loss: number };
+  per_author: Record<string, Row[]>;
+  shared: Row[];
 };
 
 type Props = {
@@ -85,14 +86,16 @@ export function AboutPanel({ authorId, results, onClose }: Props) {
         <section>
           <h3 className="font-mono text-[11px] tracking-[0.2em] text-muted uppercase">Test results</h3>
           {authorResults && results ? (
-            <dl className="mt-3 divide-y divide-line border-y border-line text-sm">
-              {[...authorResults, ...results.shared].map((r) => (
-                <div key={r.label} className="flex justify-between gap-4 py-2">
-                  <dt className="text-muted">{r.label}</dt>
-                  <dd className="font-mono text-paper">{r.value}</dd>
-                </div>
-              ))}
-            </dl>
+            <>
+              <ResultRows title={p.name} rows={authorResults} />
+              <ResultRows title="All eight, one shared model" rows={results.shared} />
+              <p className="mt-3 text-xs text-muted">
+                Measured in the training notebook. Validation loss and the real-passage score use text the model
+                never trained on. The classifier guesses which philosopher wrote a passage, so its score on
+                generated passages shows how recognisable each voice is.
+                {results.model.quick_test && " These are from a short test run, not the finished model."}
+              </p>
+            </>
           ) : (
             <p className="mt-3 text-sm text-muted">
               No results yet. The model is still being trained, and real test results will appear here once it
@@ -102,5 +105,21 @@ export function AboutPanel({ authorId, results, onClose }: Props) {
         </section>
       </div>
     </dialog>
+  );
+}
+
+function ResultRows({ title, rows }: { title: string; rows: Row[] }) {
+  return (
+    <>
+      <p className="mt-4 font-mono text-[11px] tracking-[0.2em] text-muted uppercase">{title}</p>
+      <dl className="mt-2 divide-y divide-line border-y border-line text-sm">
+        {rows.map((r) => (
+          <div key={r.label} className="flex justify-between gap-4 py-2">
+            <dt className="text-muted">{r.label}</dt>
+            <dd className="shrink-0 font-mono text-paper">{r.value}</dd>
+          </div>
+        ))}
+      </dl>
+    </>
   );
 }
