@@ -19,6 +19,7 @@
       "\\(.ourhanoz, orhatoz.\\)"
     ]
   },
+  "_examples_note": "examples: three opening lines per philosopher for the website, written for this project. They are not quotations.",
   "philosophers": [
     {
       "id": "plato",
@@ -28,6 +29,11 @@
       "dates": "c. 428–348 BCE",
       "description": "Dialogues on justice, the soul and the Forms.",
       "token": "<|plato|>",
+      "examples": [
+        "Suppose a man had lived his whole life among shadows, and",
+        "What, then, is justice, if it is not simply",
+        "The soul, being invisible and unchanging, must surely"
+      ],
       "sources": [
         {
           "gutenberg_id": 1497,
@@ -67,6 +73,11 @@
       "dates": "1711–1776",
       "description": "Sceptical empiricist on causation, custom and the passions.",
       "token": "<|hume|>",
+      "examples": [
+        "When we see one billiard ball strike another, we",
+        "Our belief that the sun will rise tomorrow rests on",
+        "Reason alone can never move us to act, because"
+      ],
       "sources": [
         {
           "gutenberg_id": 9662,
@@ -104,6 +115,11 @@
       "dates": "1724–1804",
       "description": "Critical philosophy: the limits of reason and the moral law.",
       "token": "<|kant|>",
+      "examples": [
+        "Every rational being must ask whether the rule of its action could",
+        "Space and time are not things we find in the world, but",
+        "Before reason judges anything beyond experience, it must first"
+      ],
       "sources": [
         {
           "gutenberg_id": 5682,
@@ -138,6 +154,11 @@
       "dates": "1844–1900",
       "description": "Aphoristic attacks on morality, truth and the herd.",
       "token": "<|nietzsche|>",
+      "examples": [
+        "Every morality begins as",
+        "What the herd calls virtue is",
+        "Whoever looks too long at his own convictions will"
+      ],
       "sources": [
         {
           "gutenberg_id": 4363,
@@ -173,6 +194,11 @@
       "dates": "1561–1626",
       "description": "Champion of induction and the reform of learning.",
       "token": "<|bacon|>",
+      "examples": [
+        "Before we can interpret nature, the mind must first be cleared of",
+        "The true method of discovery begins not with axioms but with",
+        "Knowledge that never reaches the workshop is"
+      ],
       "sources": [
         {
           "gutenberg_id": 45988,
@@ -205,6 +231,11 @@
       "dates": "1806–1873",
       "description": "A systematic logic of induction and scientific proof.",
       "token": "<|mill|>",
+      "examples": [
+        "To prove that one thing is the cause of another, we must",
+        "Every general proposition rests, in the end, on",
+        "When two instances differ in only one circumstance,"
+      ],
       "sources": [
         {
           "gutenberg_id": 27942,
@@ -223,6 +254,11 @@
       "dates": "1854–1912",
       "description": "Mathematician on convention, hypothesis and the value of science.",
       "token": "<|poincare|>",
+      "examples": [
+        "Geometry is neither true nor false; it is",
+        "Out of all the facts we could collect, the scientist chooses",
+        "A hypothesis earns its place in physics when"
+      ],
       "sources": [
         {
           "gutenberg_id": 39713,
@@ -245,6 +281,11 @@
       "dates": "1872–1970",
       "description": "Early analytic philosophy: logic, knowledge and the external world.",
       "token": "<|russell|>",
+      "examples": [
+        "We can never be quite certain that the table before us",
+        "Logic is not concerned with what exists, but with",
+        "Knowing a thing by acquaintance differs from knowing it by description in that"
+      ],
       "sources": [
         {
           "gutenberg_id": 5827,
