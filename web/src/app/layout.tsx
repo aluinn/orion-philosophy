@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono, Newsreader } from "next/font/google";
+import { Footer, Header } from "@/components/SiteChrome";
 import { Starfield } from "@/components/Starfield";
 import "./globals.css";
 
@@ -24,7 +25,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html lang="en" className={`${geistSans.variable} ${geistMono.variable} ${newsreader.variable} antialiased`}>
       <body className="flex min-h-svh flex-col font-sans">
         <Starfield />
+        <Header />
         <div className="relative z-10 flex-1">{children}</div>
+        <Footer />
       </body>
     </html>
   );
