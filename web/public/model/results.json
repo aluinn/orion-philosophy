@@ -1,0 +1,181 @@
+{
+ "model": {
+  "name": "orion-philosophy-v1",
+  "parameters": 12281856,
+  "quick_test": false,
+  "trained_steps": 2250,
+  "best_val_loss": 3.906
+ },
+ "shared": [
+  {
+   "label": "Validation loss, all eight (lower is better)",
+   "value": "3.91"
+  },
+  {
+   "label": "Classifier on real held-out passages (all words)",
+   "value": "97%"
+  },
+  {
+   "label": "Classifier on generated passages (all words)",
+   "value": "98%"
+  },
+  {
+   "label": "Classifier on generated passages (function words only)",
+   "value": "74%"
+  },
+  {
+   "label": "Random guessing",
+   "value": "12.5%"
+  },
+  {
+   "label": "Generated passages with a 25+ word copy of training text",
+   "value": "0 of 320"
+  }
+ ],
+ "per_author": {
+  "plato": [
+   {
+    "label": "Validation loss (lower is better)",
+    "value": "3.95"
+   },
+   {
+    "label": "Generated passages identified (all words)",
+    "value": "100%"
+   },
+   {
+    "label": "Generated passages identified (function words)",
+    "value": "98%"
+   },
+   {
+    "label": "Longest run copied from training text",
+    "value": "0 words"
+   }
+  ],
+  "hume": [
+   {
+    "label": "Validation loss (lower is better)",
+    "value": "3.86"
+   },
+   {
+    "label": "Generated passages identified (all words)",
+    "value": "100%"
+   },
+   {
+    "label": "Generated passages identified (function words)",
+    "value": "80%"
+   },
+   {
+    "label": "Longest run copied from training text",
+    "value": "8 words"
+   }
+  ],
+  "kant": [
+   {
+    "label": "Validation loss (lower is better)",
+    "value": "3.74"
+   },
+   {
+    "label": "Generated passages identified (all words)",
+    "value": "95%"
+   },
+   {
+    "label": "Generated passages identified (function words)",
+    "value": "70%"
+   },
+   {
+    "label": "Longest run copied from training text",
+    "value": "9 words"
+   }
+  ],
+  "nietzsche": [
+   {
+    "label": "Validation loss (lower is better)",
+    "value": "4.26"
+   },
+   {
+    "label": "Generated passages identified (all words)",
+    "value": "95%"
+   },
+   {
+    "label": "Generated passages identified (function words)",
+    "value": "55%"
+   },
+   {
+    "label": "Longest run copied from training text",
+    "value": "0 words"
+   }
+  ],
+  "bacon": [
+   {
+    "label": "Validation loss (lower is better)",
+    "value": "4.06"
+   },
+   {
+    "label": "Generated passages identified (all words)",
+    "value": "98%"
+   },
+   {
+    "label": "Generated passages identified (function words)",
+    "value": "68%"
+   },
+   {
+    "label": "Longest run copied from training text",
+    "value": "0 words"
+   }
+  ],
+  "mill": [
+   {
+    "label": "Validation loss (lower is better)",
+    "value": "3.97"
+   },
+   {
+    "label": "Generated passages identified (all words)",
+    "value": "98%"
+   },
+   {
+    "label": "Generated passages identified (function words)",
+    "value": "68%"
+   },
+   {
+    "label": "Longest run copied from training text",
+    "value": "8 words"
+   }
+  ],
+  "poincare": [
+   {
+    "label": "Validation loss (lower is better)",
+    "value": "3.79"
+   },
+   {
+    "label": "Generated passages identified (all words)",
+    "value": "100%"
+   },
+   {
+    "label": "Generated passages identified (function words)",
+    "value": "92%"
+   },
+   {
+    "label": "Longest run copied from training text",
+    "value": "8 words"
+   }
+  ],
+  "russell": [
+   {
+    "label": "Validation loss (lower is better)",
+    "value": "3.61"
+   },
+   {
+    "label": "Generated passages identified (all words)",
+    "value": "98%"
+   },
+   {
+    "label": "Generated passages identified (function words)",
+    "value": "65%"
+   },
+   {
+    "label": "Longest run copied from training text",
+    "value": "0 words"
+   }
+  ]
+ }
+}

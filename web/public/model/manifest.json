@@ -1,0 +1,21 @@
+{
+ "model_name": "orion-philosophy-v1",
+ "file": "orion-philosophy-v1.onnx",
+ "bytes": 18887685,
+ "block_size": 256,
+ "n_layer": 6,
+ "n_head": 6,
+ "head_dim": 64,
+ "author_token_ids": {
+  "plato": 256,
+  "hume": 257,
+  "kant": 258,
+  "nietzsche": 259,
+  "bacon": 260,
+  "mill": 261,
+  "poincare": 262,
+  "russell": 263
+ },
+ "quantization": "8-bit weights (MatMulNBits, blocks of 32)",
+ "quick_test": false
+}
