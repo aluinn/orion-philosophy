@@ -1,4 +1,5 @@
 import { OrionMark } from "./OrionMark";
+import { BASE_PATH } from "@/lib/philosophers";
 
 const REPO = "https://github.com/aluinn/orion-philosophy";
 const ORION = "https://www.orioncognition.co.uk";
@@ -23,7 +24,7 @@ export function Header() {
   return (
     <header className="fixed inset-x-0 top-0 z-40 border-b border-line bg-ink">
       <nav className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-5 sm:px-8">
-        <a href="#top" className="flex items-center gap-2.5 font-medium tracking-tight">
+        <a href={`${BASE_PATH}/`} className="flex items-center gap-2.5 font-medium tracking-tight">
           <OrionMark className="h-6 w-[17px] shrink-0 text-paper" />
           <span>Orion Philosophy</span>
         </a>
@@ -51,6 +52,11 @@ export function Footer() {
           </a>
         </p>
         <ul className="flex flex-wrap gap-x-6 gap-y-2">
+          <li>
+            <a href={`${BASE_PATH}/check/`} className="text-muted transition-colors hover:text-paper">
+              Model check
+            </a>
+          </li>
           <li>
             <NavLink href={REPO}>Code and notebook on GitHub</NavLink>
           </li>
