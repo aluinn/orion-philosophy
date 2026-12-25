@@ -4,15 +4,16 @@ import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "
 import { AboutPanel, type ModelResults } from "./AboutPanel";
 import { OrionMark } from "./OrionMark";
 import { PhilosopherMenu } from "./PhilosopherMenu";
-import { MockEngine, type Engine } from "@/lib/engine";
+import { MockEngine, type Engine, type EngineStatus } from "@/lib/engine";
+import { OnnxEngine, fetchManifest } from "@/lib/onnxEngine";
 import { BASE_PATH, BY_ID, DEFAULT_ID, PHILOSOPHERS } from "@/lib/philosophers";
 
 const STORAGE_KEY = "orion-philosophy:philosopher";
 const MAX_TOKENS = 120;
-const engine: Engine = new MockEngine();
+const mockEngine: Engine = new MockEngine();
 
-type Status = "waiting" | "generating" | "done" | "stopped";
-type Passage = { authorId: string; text: string; status: Status };
+type Status = "waiting" | "generating" | "done" | "stopped" | "failed";
+type Passage = { authorId: string; text: string; status: Status; mock?: boolean };
 type Entry = {
   id: number;
   kind: "single" | "compare";
@@ -51,6 +52,9 @@ export function ChatApp() {
   const [aboutOpen, setAboutOpen] = useState(false);
   const [copied, setCopied] = useState<string | null>(null);
   const [results, setResults] = useState<ModelResults | null>(null);
+  const [engine, setEngine] = useState<Engine>(mockEngine);
+  const [engineStatus, setEngineStatus] = useState<EngineStatus>({ state: "checking" });
+  const canGenerate = engineStatus.state === "mock" || engineStatus.state === "ready";
 
   const abortRef = useRef<AbortController | null>(null);
   const pickerButton = useRef<HTMLButtonElement>(null);
@@ -63,6 +67,40 @@ export function ChatApp() {
       .then((r) => (r.ok ? r.json() : null))
       .catch(() => null)
       .then(setResults);
+  }, []);
+
+  // Load the real model if the site has one; until then the labelled mock-up stays in place
+  useEffect(() => {
+    let cancelled = false;
+    (async () => {
+      const manifest = await fetchManifest();
+      if (cancelled) return;
+      if (!manifest) {
+        setEngineStatus({ state: "mock" });
+        return;
+      }
+      setEngineStatus({ state: "loading", stage: "runtime", loaded: 0, total: manifest.bytes });
+      try {
+        const real = await OnnxEngine.load(manifest, (p) => {
+          if (!cancelled) setEngineStatus({ state: "loading", ...p });
+        });
+        if (cancelled) return;
+        // For the browser checks in scripts/: lets them compare predictions with the notebook
+        (window as unknown as { orionEngine?: OnnxEngine }).orionEngine = real;
+        setEngine(real);
+        setEngineStatus({ state: "ready", backend: real.backend });
+      } catch (e) {
+        console.error(e);
+        if (!cancelled)
+          setEngineStatus({
+            state: "unsupported",
+            message: e instanceof Error ? e.message : String(e),
+          });
+      }
+    })();
+    return () => {
+      cancelled = true;
+    };
   }, []);
 
   const choose = (id: string) => {
@@ -91,20 +129,25 @@ export function ChatApp() {
         updatePassage(entry.id, i, (p) => ({ ...p, status: p.status === "waiting" ? "stopped" : p.status }));
         continue;
       }
-      updatePassage(entry.id, i, (p) => ({ ...p, text: "", status: "generating" }));
-      await engine.generate({
-        authorId: entry.passages[i].authorId,
-        prompt: entry.prompt,
-        temperature,
-        maxTokens: MAX_TOKENS,
-        signal: controller.signal,
-        onText: (chunk) => updatePassage(entry.id, i, (p) => ({ ...p, text: p.text + chunk })),
-      });
-      updatePassage(entry.id, i, (p) => ({ ...p, status: controller.signal.aborted ? "stopped" : "done" }));
+      updatePassage(entry.id, i, (p) => ({ ...p, text: "", status: "generating", mock: engine.isMock }));
+      try {
+        await engine.generate({
+          authorId: entry.passages[i].authorId,
+          prompt: entry.prompt,
+          temperature,
+          maxTokens: MAX_TOKENS,
+          signal: controller.signal,
+          onText: (chunk) => updatePassage(entry.id, i, (p) => ({ ...p, text: p.text + chunk })),
+        });
+        updatePassage(entry.id, i, (p) => ({ ...p, status: controller.signal.aborted ? "stopped" : "done" }));
+      } catch (e) {
+        console.error(e);
+        updatePassage(entry.id, i, (p) => ({ ...p, status: "failed" }));
+      }
     }
     setRunning(false);
     abortRef.current = null;
-  }, [temperature]);
+  }, [temperature, engine]);
 
   const start = (entry: Entry) => {
     setEntries((all) => [...all, entry]);
@@ -114,13 +157,13 @@ export function ChatApp() {
 
   const submit = () => {
     const prompt = input.trim();
-    if (!prompt || running) return;
+    if (!prompt || running || !canGenerate) return;
     setInput("");
     start({ id: nextId++, kind: "single", prompt, passages: [{ authorId, text: "", status: "waiting" }] });
   };
 
   const compareAll = () => {
-    if (running) return;
+    if (running || !canGenerate) return;
     const last = entries.at(-1);
     const prompt = input.trim() || last?.prompt || author.examples[0];
     setInput("");
@@ -144,7 +187,7 @@ export function ChatApp() {
   };
 
   const regenerate = (entry: Entry, index: number) => {
-    if (!running) run(entry, [index]);
+    if (!running && canGenerate) run(entry, [index]);
   };
 
   const copy = async (key: string, text: string) => {
@@ -170,8 +213,9 @@ export function ChatApp() {
         {/* Label bar, like the "Rover camera · command log" panel */}
         <div className="flex items-center justify-between gap-4 border-b border-line px-4 py-2.5 font-mono text-[11px] tracking-[0.2em] uppercase">
           <span className="truncate text-muted">Orion Philosophy · passage log</span>
-          {engine.isMock && <span className="shrink-0 text-accent">Mock-up</span>}
+          <EngineLabel status={engineStatus} />
         </div>
+        <EngineNotice status={engineStatus} />
 
         <div className="space-y-8 px-4 py-6 sm:px-6" aria-live="polite">
           {entries.length === 0 ? (
@@ -199,7 +243,7 @@ export function ChatApp() {
                       <div key={key} className="border-l border-accent/60 pl-3">
                         <p className="font-mono text-[11px] tracking-[0.2em] text-accent uppercase">
                           {BY_ID[p.authorId].name}
-                          {engine.isMock && <span className="text-muted"> · Mock-up</span>}
+                          {p.mock && <span className="text-muted"> · Mock-up</span>}
                         </p>
                         <p className="mt-1 font-display text-lg leading-relaxed whitespace-pre-wrap text-paper">
                           {entry.kind === "single" && <span className="text-muted">…</span>}
@@ -210,7 +254,12 @@ export function ChatApp() {
                         {p.status === "stopped" && (
                           <p className="mt-1 font-mono text-[11px] tracking-wider text-muted">Stopped</p>
                         )}
-                        {(p.status === "done" || p.status === "stopped") && (
+                        {p.status === "failed" && (
+                          <p className="mt-1 font-mono text-[11px] tracking-wider text-muted">
+                            Something went wrong while generating. Try again.
+                          </p>
+                        )}
+                        {(p.status === "done" || p.status === "stopped" || p.status === "failed") && (
                           <div className="relative mt-3 flex flex-wrap gap-x-5 gap-y-2 font-mono text-[11px] tracking-[0.15em] uppercase">
                             <ActionButton onClick={() => copy(key, entry.prompt + p.text)}>
                               {copied === key ? "Copied" : "Copy"}
@@ -331,7 +380,7 @@ export function ChatApp() {
             ) : (
               <button
                 type="submit"
-                disabled={!input.trim()}
+                disabled={!input.trim() || !canGenerate}
                 aria-label="Continue"
                 className="group flex h-11 shrink-0 items-center gap-2 border border-accent/60 px-3 text-sm text-accent transition-colors hover:border-accent disabled:border-line disabled:text-muted sm:px-4"
               >
@@ -450,4 +499,57 @@ function Examples({ author, onPick }: { author: (typeof PHILOSOPHERS)[number]; o
       <p className="mt-4 text-xs text-muted">Written for this site as starting points. They are not quotations.</p>
     </div>
   );
+}
+
+const mb = (bytes: number) => (bytes / 1e6).toFixed(1);
+
+/** Right-hand side of the label bar: what's generating the text. */
+function EngineLabel({ status }: { status: EngineStatus }) {
+  const text = {
+    checking: "",
+    mock: "Mock-up",
+    loading: status.state === "loading" && status.stage === "model" ? `Loading ${Math.floor((100 * status.loaded) / status.total)}%` : "Loading",
+    ready: status.state === "ready" ? status.backend : "",
+    unsupported: "Not available",
+  }[status.state];
+  return <span className={`shrink-0 ${status.state === "ready" ? "text-muted" : "text-accent"}`}>{text}</span>;
+}
+
+/** Download progress, or a clear message when this browser can't run the model. */
+function EngineNotice({ status }: { status: EngineStatus }) {
+  if (status.state === "loading") {
+    const fraction = status.stage === "model" ? status.loaded / status.total : 0;
+    return (
+      <div className="border-b border-line px-4 py-3 sm:px-6" role="status">
+        <p className="text-sm text-muted">
+          {status.stage === "model"
+            ? `Downloading the model to your browser: ${mb(status.loaded)} of ${mb(status.total)} MB. It runs on your device, so this happens once.`
+            : "Starting the model runtime…"}
+        </p>
+        <div
+          className="mt-2 h-px w-full bg-line"
+          role="progressbar"
+          aria-label="Model download"
+          aria-valuemin={0}
+          aria-valuemax={100}
+          aria-valuenow={Math.round(fraction * 100)}
+        >
+          <div className="h-px bg-accent" style={{ width: `${fraction * 100}%` }} />
+        </div>
+      </div>
+    );
+  }
+  if (status.state === "unsupported") {
+    return (
+      <div className="border-b border-line px-4 py-3 sm:px-6" role="alert">
+        <p className="text-sm text-paper">This browser can&apos;t run the model.</p>
+        <p className="mt-1 text-sm text-muted">
+          The philosophers run inside your browser, which needs WebAssembly and about 50 MB of memory. Try a
+          recent version of Chrome, Edge, Firefox or Safari on a computer.
+        </p>
+        <p className="mt-1 font-mono text-[11px] text-muted">Details: {status.message}</p>
+      </div>
+    );
+  }
+  return null;
 }

@@ -10,8 +10,9 @@ export type GenerateOptions = {
 };
 
 export type EngineStatus =
+  | { state: "checking" } // looking for model/manifest.json
   | { state: "mock" }
-  | { state: "loading"; progress: number }
+  | { state: "loading"; stage: "runtime" | "model"; loaded: number; total: number }
   | { state: "ready"; backend: string }
   | { state: "unsupported"; message: string };
 
