@@ -64,6 +64,7 @@ export function ModelCheck() {
           });
         }
 
+        if (cancelled) return;
         setStatus("Downloading the model…");
         const engine = await OnnxEngine.load(manifest, (p) =>
           setStatus(p.stage === "model" ? `Downloading the model: ${Math.round((100 * p.loaded) / p.total)}%` : "Starting the runtime…"),
@@ -73,6 +74,7 @@ export function ModelCheck() {
         setStatus("Comparing predictions…");
         const { cases: modelCases } = await getJson<{ cases: ModelCase[] }>("model-check.json");
         for (const c of modelCases) {
+          if (cancelled) return;
           const got = await engine.logitsFor(c.context);
           let maxDiff = 0;
           for (let i = 0; i < got.length; i++) maxDiff = Math.max(maxDiff, Math.abs(got[i] - c.logits[i]));

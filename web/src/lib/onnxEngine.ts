@@ -105,7 +105,23 @@ export class OnnxEngine implements Engine {
     readonly backend: "WebGPU" | "WebAssembly",
   ) {}
 
-  static async load(manifest: ModelManifest, onProgress: (p: LoadProgress) => void): Promise<OnnxEngine> {
+  private static loading: Promise<OnnxEngine> | null = null;
+  private static listeners = new Set<(p: LoadProgress) => void>();
+
+  /**
+   * Download and start the model. Every caller shares one load: WebGPU can't create two
+   * sessions at once (React runs start-up effects twice in development, for example).
+   */
+  static load(manifest: ModelManifest, onProgress: (p: LoadProgress) => void): Promise<OnnxEngine> {
+    OnnxEngine.listeners.add(onProgress);
+    OnnxEngine.loading ??= OnnxEngine.loadNow(manifest, (p) => OnnxEngine.listeners.forEach((l) => l(p))).catch((e) => {
+      OnnxEngine.loading = null; // allow a retry
+      throw e;
+    });
+    return OnnxEngine.loading;
+  }
+
+  private static async loadNow(manifest: ModelManifest, onProgress: (p: LoadProgress) => void): Promise<OnnxEngine> {
     const reason = unsupportedReason();
     if (reason) throw new Error(reason);
     const webgpu = await hasWebGpu();
@@ -130,13 +146,13 @@ export class OnnxEngine implements Engine {
     let backend: "WebGPU" | "WebAssembly" = "WebAssembly";
     if (webgpu) {
       try {
-        session = await ort.InferenceSession.create(modelBytes, { executionProviders: ["webgpu"] });
+        session = await ort.InferenceSession.create(modelBytes, { executionProviders: ["webgpu"], logSeverityLevel: 3 });
         backend = "WebGPU";
       } catch (e) {
         console.warn("WebGPU couldn't run the model, using WebAssembly instead.", e);
       }
     }
-    session ??= await ort.InferenceSession.create(modelBytes, { executionProviders: ["wasm"] });
+    session ??= await ort.InferenceSession.create(modelBytes, { executionProviders: ["wasm"], logSeverityLevel: 3 });
     return new OnnxEngine(ort, session, new BPETokenizer(tokenizerFile), manifest, backend);
   }
 
@@ -153,11 +169,20 @@ export class OnnxEngine implements Engine {
     return new this.ort.Tensor("float32", new Float32Array(0), [n_layer, 2, 1, n_head, 0, head_dim]);
   }
 
+  /** Run one job on the model at a time: a session can't safely run two at once. */
+  private exclusive<T>(job: () => Promise<T>): Promise<T> {
+    const run = this.queue.then(job);
+    this.queue = run.catch(() => {});
+    return run;
+  }
+
   /** Next-token logits for a context, as the notebook computes them (used by the checks). */
-  async logitsFor(ids: number[]): Promise<Float32Array> {
-    const { logits, present } = await this.step(ids, this.emptyCache());
-    present.dispose();
-    return logits.slice();
+  logitsFor(ids: number[]): Promise<Float32Array> {
+    return this.exclusive(async () => {
+      const { logits, present } = await this.step(ids, this.emptyCache());
+      present.dispose();
+      return logits.slice();
+    });
   }
 
   encode(text: string) {
@@ -165,10 +190,7 @@ export class OnnxEngine implements Engine {
   }
 
   generate(options: GenerateOptions): Promise<void> {
-    // One generation at a time: the session isn't safe to run twice at once
-    const run = this.queue.then(() => this.generateNow(options));
-    this.queue = run.catch(() => {});
-    return run;
+    return this.exclusive(() => this.generateNow(options));
   }
 
   private async generateNow({ authorId, prompt, temperature, maxTokens, signal, onText }: GenerateOptions) {
