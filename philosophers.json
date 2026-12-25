@@ -4,6 +4,21 @@
     { "id": "philosophy", "label": "Philosophy" },
     { "id": "science", "label": "Philosophy of science" }
   ],
+  "translator_notes": {
+    "_about": "Notes a translator added in brackets inside the text. Each pattern must match a whole (...) group. Groups are checked innermost first, so a note nested inside the author's own brackets is removed and the author's words are kept.",
+    "Benjamin Jowett": [
+      "\\((But )?[Cc]ompare(?=\\W).*\\)",
+      "\\([Cc]p\\..*\\)",
+      "\\((compare )?supra(?=\\W).*\\)",
+      "\\((Probably|Or|Literally|Meaning|In allusion|A play upon|A fragment of|Socrates expresses himself|Heraclitus said|Bendis|i\\.e\\.|from Pope's)(?=\\W).*\\)",
+      "\\((Aristoph|Eurip)\\..*\\)",
+      "\\((Iliad|Odyssey|Laws|Greek|Eleusinian|Saturn and Mercury|Venus|Mars|Jupiter|daimon|the best|the government of honour|the government of the best|or fixed stars|or sun|or moon|or conviction|or squared and cubed)\\.?\\)",
+      "\\([\\d\\s=x+.,]+\\)",
+      "\\(\\d+ NEARLY .*\\)",
+      "\\((than the perfect square|of a square the side) .*\\)",
+      "\\(.ourhanoz, orhatoz.\\)"
+    ]
+  },
   "philosophers": [
     {
       "id": "plato",
