@@ -1,0 +1,258 @@
+{
+  "model_name": "orion-philosophy-v1",
+  "groups": [
+    { "id": "philosophy", "label": "Philosophy" },
+    { "id": "science", "label": "Philosophy of science" }
+  ],
+  "philosophers": [
+    {
+      "id": "plato",
+      "name": "Orion Plato",
+      "short_name": "Plato",
+      "group": "philosophy",
+      "dates": "c. 428–348 BCE",
+      "description": "Dialogues on justice, the soul and the Forms.",
+      "token": "<|plato|>",
+      "sources": [
+        {
+          "gutenberg_id": 1497,
+          "title": "The Republic",
+          "author": "Plato",
+          "translator": "Benjamin Jowett",
+          "start": { "pattern": "^\\s*PERSONS OF THE DIALOGUE\\.$", "occurrence": "last" }
+        },
+        {
+          "gutenberg_id": 1658,
+          "title": "Phaedo",
+          "author": "Plato",
+          "translator": "Benjamin Jowett",
+          "start": { "pattern": "^PHAEDO$", "occurrence": "last" }
+        },
+        {
+          "gutenberg_id": 1600,
+          "title": "Symposium",
+          "author": "Plato",
+          "translator": "Benjamin Jowett",
+          "start": { "pattern": "^SYMPOSIUM$", "occurrence": "last" }
+        },
+        {
+          "gutenberg_id": 1656,
+          "title": "Apology",
+          "author": "Plato",
+          "translator": "Benjamin Jowett",
+          "start": { "pattern": "^APOLOGY$", "occurrence": "last" }
+        }
+      ]
+    },
+    {
+      "id": "hume",
+      "name": "Orion Hume",
+      "short_name": "Hume",
+      "group": "philosophy",
+      "dates": "1711–1776",
+      "description": "Sceptical empiricist on causation, custom and the passions.",
+      "token": "<|hume|>",
+      "sources": [
+        {
+          "gutenberg_id": 9662,
+          "title": "An Enquiry Concerning Human Understanding",
+          "author": "David Hume",
+          "start": { "pattern": "^SECTION I\\.$", "occurrence": "first" },
+          "end": { "pattern": "^INDEX$", "occurrence": "last" }
+        },
+        {
+          "gutenberg_id": 4320,
+          "title": "An Enquiry Concerning the Principles of Morals",
+          "author": "David Hume",
+          "start": { "pattern": "^SECTION I\\. OF THE GENERAL PRINCIPLES OF MORALS", "occurrence": "first" }
+        },
+        {
+          "gutenberg_id": 4583,
+          "title": "Dialogues Concerning Natural Religion",
+          "author": "David Hume",
+          "start": { "pattern": "^PAMPHILUS TO HERMIPPUS$", "occurrence": "first" }
+        },
+        {
+          "gutenberg_id": 4705,
+          "title": "A Treatise of Human Nature",
+          "author": "David Hume",
+          "start": { "pattern": "^INTRODUCTION\\.$", "occurrence": "first" },
+          "end": { "pattern": "^APPENDIX$", "occurrence": "last" }
+        }
+      ]
+    },
+    {
+      "id": "kant",
+      "name": "Orion Kant",
+      "short_name": "Kant",
+      "group": "philosophy",
+      "dates": "1724–1804",
+      "description": "Critical philosophy: the limits of reason and the moral law.",
+      "token": "<|kant|>",
+      "sources": [
+        {
+          "gutenberg_id": 5682,
+          "title": "Fundamental Principles of the Metaphysic of Morals",
+          "author": "Immanuel Kant",
+          "translator": "Thomas Kingsmill Abbott",
+          "start": { "pattern": "^PREFACE$", "occurrence": "first" },
+          "end": { "pattern": "^\\s*THE END$", "occurrence": "last" }
+        },
+        {
+          "gutenberg_id": 5683,
+          "title": "The Critique of Practical Reason",
+          "author": "Immanuel Kant",
+          "translator": "Thomas Kingsmill Abbott",
+          "start": { "pattern": "^PREFACE\\.$", "occurrence": "first" },
+          "end": { "pattern": "^\\s*THE END$", "occurrence": "last" }
+        },
+        {
+          "gutenberg_id": 4280,
+          "title": "The Critique of Pure Reason",
+          "author": "Immanuel Kant",
+          "translator": "J. M. D. Meiklejohn",
+          "start": { "pattern": "^PREFACE TO THE FIRST EDITION 1781", "occurrence": "first" }
+        }
+      ]
+    },
+    {
+      "id": "nietzsche",
+      "name": "Orion Nietzsche",
+      "short_name": "Nietzsche",
+      "group": "philosophy",
+      "dates": "1844–1900",
+      "description": "Aphoristic attacks on morality, truth and the herd.",
+      "token": "<|nietzsche|>",
+      "sources": [
+        {
+          "gutenberg_id": 4363,
+          "title": "Beyond Good and Evil",
+          "author": "Friedrich Wilhelm Nietzsche",
+          "translator": "Helen Zimmern",
+          "start": { "pattern": "^PREFACE$", "occurrence": "first" },
+          "end": { "pattern": "^FROM THE HEIGHTS$", "occurrence": "last" }
+        },
+        {
+          "gutenberg_id": 52319,
+          "title": "The Genealogy of Morals",
+          "author": "Friedrich Wilhelm Nietzsche",
+          "translator": "Horace B. Samuel",
+          "start": { "pattern": "^PREFACE\\.$", "occurrence": "first" },
+          "end": { "pattern": "^PEOPLES AND COUNTRIES\\. Translated by", "occurrence": "last" }
+        },
+        {
+          "gutenberg_id": 1998,
+          "title": "Thus Spake Zarathustra: A Book for All and None",
+          "author": "Friedrich Wilhelm Nietzsche",
+          "translator": "Thomas Common",
+          "start": { "pattern": "^FIRST PART\\. ZARATHUSTRA.S DISCOURSES\\.$", "occurrence": "first" },
+          "end": { "pattern": "^APPENDIX\\.$", "occurrence": "last" }
+        }
+      ]
+    },
+    {
+      "id": "bacon",
+      "name": "Orion Bacon",
+      "short_name": "Bacon",
+      "group": "science",
+      "dates": "1561–1626",
+      "description": "Champion of induction and the reform of learning.",
+      "token": "<|bacon|>",
+      "sources": [
+        {
+          "gutenberg_id": 45988,
+          "title": "Novum organum or, True suggestions for the interpretation of nature",
+          "author": "Francis Bacon",
+          "translator": "Unnamed translator from the Latin (edited by Joseph Devey)",
+          "start": { "pattern": "^APHORISMS--BOOK I$", "occurrence": "first" },
+          "end": { "pattern": "^END OF .NOVUM ORGANUM.$", "occurrence": "last" }
+        },
+        {
+          "gutenberg_id": 5500,
+          "title": "The Advancement of Learning",
+          "author": "Francis Bacon",
+          "start": { "pattern": "^FIRST BOOK OF FRANCIS BACON;$", "occurrence": "first" },
+          "end": { "pattern": "^FOOTNOTES\\.$", "occurrence": "last" }
+        },
+        {
+          "gutenberg_id": 2434,
+          "title": "New Atlantis",
+          "author": "Francis Bacon",
+          "start": { "pattern": "^THE NEW ATLANTIS$", "occurrence": "last" }
+        }
+      ]
+    },
+    {
+      "id": "mill",
+      "name": "Orion Mill",
+      "short_name": "Mill",
+      "group": "science",
+      "dates": "1806–1873",
+      "description": "A systematic logic of induction and scientific proof.",
+      "token": "<|mill|>",
+      "sources": [
+        {
+          "gutenberg_id": 27942,
+          "title": "A System of Logic, Ratiocinative and Inductive",
+          "author": "John Stuart Mill",
+          "start": { "pattern": "^INTRODUCTION\\.$", "occurrence": "first" },
+          "end": { "pattern": "^THE END\\.$", "occurrence": "last" }
+        }
+      ]
+    },
+    {
+      "id": "poincare",
+      "name": "Orion Poincaré",
+      "short_name": "Poincaré",
+      "group": "science",
+      "dates": "1854–1912",
+      "description": "Mathematician on convention, hypothesis and the value of science.",
+      "token": "<|poincare|>",
+      "sources": [
+        {
+          "gutenberg_id": 39713,
+          "title": "The Foundations of Science: Science and Hypothesis, The Value of Science, Science and Method",
+          "author": "Henri Poincaré",
+          "translator": "George Bruce Halsted",
+          "start": { "pattern": "^SCIENCE AND HYPOTHESIS$", "occurrence": 3 },
+          "end": { "pattern": "^INDEX$", "occurrence": "last" },
+          "cut": [
+            { "from": "^TRANSLATOR'S INTRODUCTION$", "to": "^INTRODUCTION$" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "russell",
+      "name": "Orion Russell",
+      "short_name": "Russell",
+      "group": "science",
+      "dates": "1872–1970",
+      "description": "Early analytic philosophy: logic, knowledge and the external world.",
+      "token": "<|russell|>",
+      "sources": [
+        {
+          "gutenberg_id": 5827,
+          "title": "The Problems of Philosophy",
+          "author": "Bertrand Russell",
+          "start": { "pattern": "^CHAPTER I\\. APPEARANCE AND REALITY$", "occurrence": "first" },
+          "end": { "pattern": "^BIBLIOGRAPHICAL NOTE$", "occurrence": "last" }
+        },
+        {
+          "gutenberg_id": 37090,
+          "title": "Our Knowledge of the External World as a Field for Scientific Method in Philosophy",
+          "author": "Bertrand Russell",
+          "start": { "pattern": "^LECTURE I$", "occurrence": "first" },
+          "end": { "pattern": "^INDEX$", "occurrence": "last" }
+        },
+        {
+          "gutenberg_id": 25447,
+          "title": "Mysticism and Logic and Other Essays",
+          "author": "Bertrand Russell",
+          "start": { "pattern": "^MYSTICISM AND LOGIC AND OTHER ESSAYS$", "occurrence": "last" },
+          "end": { "pattern": "^INDEX$", "occurrence": "last" }
+        }
+      ]
+    }
+  ]
+}
